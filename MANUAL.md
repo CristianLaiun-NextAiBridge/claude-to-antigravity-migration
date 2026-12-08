@@ -22,6 +22,53 @@ El proceso toma menos de **10 minutos** y requiere únicamente la ejecución de 
 
 ---
 
+## 🗺️ Arquitectura y Flujo de Datos
+
+```mermaid
+flowchart LR
+    subgraph Cloud["1A. Nube Anthropic (claude.ai)"]
+        M["Memoria Profunda"]
+        P["Proyectos Web"]
+        T["Tareas y Conectores"]
+    end
+
+    subgraph LocalClaude["1B. Disco Local (~/.claude*)"]
+        MCP["~/.claude.json (MCPs)"]
+        SK["~/.claude/skills/"]
+        AG["~/.claude/agents/ & CLAUDE.md"]
+    end
+
+    subgraph Bridge["2A. Carpeta Puente Local"]
+        DIR["~/Desktop/migracion-claude/"]
+    end
+
+    subgraph Engine["2B. Motor de Traducción"]
+        CC["Claude Code (Parte B)"]
+    end
+
+    subgraph Plugin["3. Plugin de Antigravity"]
+        DEST["~/.gemini/config/plugins/migrated-settings/"]
+        R1["rules/*.md (always_on & model_decision)"]
+        M1["mcp_config.json (SSE a mcp-remote)"]
+        S1["skills/ & agents/ (Tools traducidas)"]
+    end
+
+    subgraph Runtime["4. Google Antigravity"]
+        UI["Customizations -> Toggle ON"]
+        MAN["Manual: Reconectar OAuth Google"]
+    end
+
+    M & P & T -->|"Pedido A (Chat Claude Desktop)"| DIR
+    DIR --> CC
+    MCP & SK & AG -->|"Lectura directa de disco"| CC
+    CC -->|"Compila y traduce"| DEST
+    DEST --- R1 & M1 & S1
+    DEST -->|"Detección automática"| UI
+    UI -.-> MAN
+```
+
+---
+
 ## 📋 Proceso Paso a Paso (2 Pedidos)
 
 ### Paso 0: Instalar la Skill en Claude
