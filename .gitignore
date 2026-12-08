@@ -1,0 +1,4 @@
+.DS_Store
+*.log
+migracion-claude/
+node_modules/
