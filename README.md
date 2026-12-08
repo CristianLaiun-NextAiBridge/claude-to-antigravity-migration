@@ -1,5 +1,10 @@
 # Migración de Claude a Google Antigravity 🚀
 
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repo-blue?logo=github)](https://github.com/CristianLaiun-NextAiBridge/claude-to-antigravity-migration)
+[![Manual Completo](https://img.shields.io/badge/Manual-Paso%20a%20Paso-green)](./MANUAL.md)
+
+> 📖 **¿Buscás la guía paso a paso para el usuario final?** Consulta el [**Manual Completo de Migración (MANUAL.md)**](./MANUAL.md).
+
 Este repositorio contiene el **Skill oficial y las herramientas automatizadas** para migrar todo tu entorno desde **Claude (claude.ai, Claude Desktop y Claude Code)** hacia **Google Antigravity**.
 
 El objetivo es que continúes trabajando en Google Antigravity exactamente con el mismo comportamiento, memoria, servidores MCP, habilidades, subagentes e instrucciones que tenías en Claude, sin perder nada en el camino.
